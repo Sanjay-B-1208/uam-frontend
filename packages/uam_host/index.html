@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>UAM Portal</title>
+    <!-- 
+      Apply dark class BEFORE React renders to prevent flash of wrong theme.
+      Reads the persisted user preference from localStorage.
+    -->
+    <script>
+      (function() {
+        try {
+          if (localStorage.getItem('uam_dark_mode') === 'true') {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

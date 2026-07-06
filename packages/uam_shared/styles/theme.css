@@ -1,0 +1,117 @@
+@import "tailwindcss";
+
+/* Force class-based dark mode — only activates when <html class="dark"> is set.
+   Without this, Tailwind v4 defaults to the OS prefers-color-scheme media query,
+   causing inconsistent dark mode across MFEs. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ============================================================
+   UAM Platform — Shared Theme CSS
+   CSS custom properties here are the FALLBACK defaults.
+   At runtime, initTheme() overrides these with values from
+   the VITE_THEME_* environment variables (.env files).
+   ============================================================ */
+
+@theme {
+  /* Colors — mapped to CSS vars set by themeProvider */
+  --color-primary:          var(--theme-primary);
+  --color-primary-hover:    var(--theme-primary-hover);
+  --color-primary-text:     var(--theme-primary-text);
+  --color-accent:           var(--theme-accent);
+  --color-accent-hover:     var(--theme-accent-hover);
+
+  --color-heading:          var(--theme-heading);
+  --color-body:             var(--theme-body);
+  --color-muted:            var(--theme-muted);
+  --color-subtle:           var(--theme-subtle);
+
+  --color-bg-main:          var(--theme-bg-main);
+  --color-bg-card:          var(--theme-bg-card);
+  --color-bg-surface:       var(--theme-bg-surface);
+
+  --color-border:           var(--theme-border);
+  --color-border-secondary: var(--theme-border-secondary);
+
+  --color-success:          var(--theme-success);
+  --color-success-bg:       var(--theme-success-bg);
+  --color-error:            var(--theme-error);
+  --color-error-bg:         var(--theme-error-bg);
+  --color-warning:          var(--theme-warning);
+  --color-warning-bg:       var(--theme-warning-bg);
+  --color-info:             var(--theme-info);
+  --color-info-bg:          var(--theme-info-bg);
+
+  /* Radius */
+  --radius-input:           var(--theme-radius-input);
+  --radius-card:            var(--theme-radius-card);
+  --radius-button:          var(--theme-radius-button);
+
+  /* Typography */
+  --font-sans:              var(--theme-font-sans);
+  --font-mono:              var(--theme-font-mono);
+  --text-title:             var(--theme-font-size-title);
+  --text-section:           var(--theme-font-size-section);
+  --text-body:              var(--theme-font-size-body);
+  --text-label:             var(--theme-font-size-label);
+  --text-th:                var(--theme-font-size-th);
+}
+
+/* ── Fallback Defaults ─────────────────────────────────────────────────────
+   These are the CSS custom property values used BEFORE initTheme() runs
+   (e.g. during SSR, tests, or if JS is disabled). They match the VITE_THEME_*
+   defaults in the root .env so there is no flash of unstyled content.
+   ─────────────────────────────────────────────────────────────────────── */
+:root {
+  /* Brand */
+  --theme-primary:          #3b82f6;
+  --theme-primary-hover:    #2563eb;
+  --theme-primary-text:     #ffffff;
+  --theme-accent:           #6366f1;
+  --theme-accent-hover:     #4f46e5;
+
+  /* Text */
+  --theme-heading:          #0f172a;
+  --theme-body:             #475569;
+  --theme-muted:            #64748b;
+  --theme-subtle:           #94a3b8;
+
+  /* Surfaces */
+  --theme-bg-main:          #f8fafc;
+  --theme-bg-card:          #ffffff;
+  --theme-bg-surface:       #f1f5f9;
+
+  /* Borders */
+  --theme-border:           #e2e8f0;
+  --theme-border-secondary: #cbd5e1;
+
+  /* States */
+  --theme-success:          #059669;
+  --theme-success-bg:       #ecfdf5;
+  --theme-success-border:   #a7f3d0;
+  --theme-error:            #dc2626;
+  --theme-error-bg:         #fef2f2;
+  --theme-error-border:     #fecaca;
+  --theme-warning:          #9a6500;
+  --theme-warning-bg:       #fff8e6;
+  --theme-warning-border:   #fde68a;
+  --theme-info:             #1a5fa3;
+  --theme-info-bg:          #eff6ff;
+  --theme-info-border:      #bfdbfe;
+
+  /* Radius */
+  --theme-radius-input:     8px;
+  --theme-radius-card:      12px;
+  --theme-radius-button:    14px;
+
+  /* Typography */
+  --theme-font-sans:        -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --theme-font-mono:        ui-monospace, 'Cascadia Code', 'Source Code Pro', Menlo, Consolas, monospace;
+  --theme-font-size-title:  20px;
+  --theme-font-size-section:18px;
+  --theme-font-size-body:   13px;
+  --theme-font-size-label:  12px;
+  --theme-font-size-th:     10.5px;
+}
+
+.dark { color-scheme: dark; }
+
